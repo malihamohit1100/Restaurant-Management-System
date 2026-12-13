@@ -53,7 +53,16 @@ export default function AdminLayout() {
         </div>
 
         <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-1 lg:flex-col">
-          {links.map(({ to, label, icon: Icon, end }) => (
+        {links
+          .filter(({ to }) =>
+            user?.role === 'ADMIN' ||
+            ![
+              '/admin',
+              '/admin/menu',
+              '/admin/categories',
+            ].includes(to)
+          )
+          .map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}

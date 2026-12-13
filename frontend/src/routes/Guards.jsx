@@ -45,3 +45,19 @@ export function CustomerRoute() {
 
   return <Outlet />;
 }
+
+export function AdminOnlyRoute() {
+  const { access, user } = useSelector(
+    (state) => state.auth
+  );
+
+  if (!access || !user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (user.role !== 'ADMIN') {
+    return <Navigate to="/admin/orders" replace />;
+  }
+
+  return <Outlet />;
+}

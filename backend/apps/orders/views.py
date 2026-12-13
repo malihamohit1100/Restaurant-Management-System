@@ -1,5 +1,6 @@
 from decimal import Decimal
-
+from apps.tables.models import RestaurantTable
+from apps.tables.serializers import RestaurantTableSerializer
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
@@ -14,6 +15,23 @@ from apps.billing.models import Bill
 
 from .models import Order, OrderItem
 from .serializers import OrderSerializer
+
+
+class AvailableTablesView(generics.ListAPIView):
+    """
+    Return available restaurant tables for customer checkout.
+
+    Customers can view available tables but cannot manage them.
+    """
+
+    serializer_class = RestaurantTableSerializer
+    permission_classes = [IsAuthenticated, IsCustomer]
+
+    def get_queryset(self):
+        return RestaurantTable.objects.filter(
+            status=RestaurantTable.TableStatus.AVAILABLE
+        ).order_by("table_number")
+
 
 class OrderListView(generics.ListAPIView):
     serializer_class = OrderSerializer

@@ -40,10 +40,14 @@ export function LoginPage() {
     setError(null);
 
     try {
+      const apiBaseUrl =
+        import.meta.env.VITE_API_BASE_URL ||
+        'http://127.0.0.1:8000/api/';
+
       const tokens = await login({ email, password }).unwrap();
 
       const profile = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}auth/me/`,
+        `${apiBaseUrl}auth/me/`,
         {
           headers: {
             Authorization: `Bearer ${tokens.access}`,

@@ -302,6 +302,14 @@ export const baseApi = createApi({
       invalidatesTags: ['Table'],
     }),
 
+    getAvailableTables: builder.query({
+      query: () => 'orders/available-tables/',
+      transformResponse: (response) =>
+        response.results || response,
+      providesTags: ['Table'],
+    }),
+
+
     // Billing
 
     getBills: builder.query({
@@ -363,6 +371,7 @@ export const {
   useCreateTableMutation,
   useUpdateTableMutation,
   useDeleteTableMutation,
+  useGetAvailableTablesQuery,
 
   useGetBillsQuery,
   useRecordPaymentMutation,

@@ -6,7 +6,7 @@ import {
   useUpdateCartItemMutation,
   useRemoveCartItemMutation,
   usePlaceOrderMutation,
-  useGetTablesQuery,
+  useGetAvailableTablesQuery,
 } from '../../services/baseApi';
 
 import {
@@ -21,7 +21,7 @@ import { money } from '../../utils/format';
 
 export default function CartPage() {
   const cart = useGetCartQuery();
-  const tables = useGetTablesQuery();
+  const tables = useGetAvailableTablesQuery();
   const [updateItem] = useUpdateCartItemMutation();
   const [removeItem] = useRemoveCartItemMutation();
   const [placeOrder, placeState] = usePlaceOrderMutation();

@@ -7,6 +7,7 @@ import AdminLayout from './components/layout/AdminLayout';
 import {
   ProtectedRoute,
   AdminRoute,
+  AdminOnlyRoute,
   CustomerRoute,
 } from './routes/Guards';
 
@@ -65,12 +66,18 @@ function App() {
       <Route element={<AdminRoute />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminHome />} />
-          <Route path="menu" element={<MenuManagementPage />} />
-          <Route path="categories" element={<CategoriesPage />} />
+
+          {/* Admin-only pages */}
+          <Route element={<AdminOnlyRoute />}>
+            <Route path="menu" element={<MenuManagementPage />} />
+            <Route path="categories" element={<CategoriesPage />} />
+            <Route path="reports" element={<SalesReportPage />} />
+          </Route>
+
+          {/* Admin and Staff pages */}
           <Route path="tables" element={<TablesPage />} />
           <Route path="orders" element={<OrdersManagementPage />} />
           <Route path="billing" element={<BillingPage />} />
-          <Route path="reports" element={<SalesReportPage />} />
         </Route>
       </Route>
 
