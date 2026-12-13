@@ -103,3 +103,29 @@ class BillingAPITests(APITestCase):
             response.status_code,
             status.HTTP_400_BAD_REQUEST,
         )
+
+
+    def test_cancelled_order_cannot_be_paid(self):
+        self.order.status = "CANCELLED"
+        self.order.save()
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.post(
+            self.payment_url,
+            {"payment_method": "CASH"},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+
+        self.bill.refresh_from_db()
+
+        self.assertEqual(
+            self.bill.payment_status,
+            "PENDING",
+        )
+     

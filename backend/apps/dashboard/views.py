@@ -1,3 +1,4 @@
+from datetime import timedelta
 from decimal import Decimal
 
 from django.db.models import Sum, Count
@@ -14,6 +15,7 @@ from apps.menu.models import FoodItem
 from apps.orders.models import Order
 from apps.billing.models import Bill
 from apps.orders.serializers import OrderSerializer
+
 
 class DashboardView(APIView):
     permission_classes = [IsAuthenticated, IsAdmin]
@@ -34,16 +36,20 @@ class DashboardView(APIView):
             created_at__date=today
         )
 
-        today_sales = Bill.objects.filter(
-            payment_status="PAID",
-            paid_at__date=today,
+        # Exclude cancelled orders from sales.
+        valid_paid_bills = Bill.objects.filter(
+            payment_status=Bill.PaymentStatus.PAID,
+        ).exclude(
+            order__status=Order.OrderStatus.CANCELLED
+        )
+
+        today_sales = valid_paid_bills.filter(
+            paid_at__date=today
         ).aggregate(
             total=Sum("total")
         )["total"] or Decimal("0.00")
 
-        overall_sales = Bill.objects.filter(
-            payment_status="PAID"
-        ).aggregate(
+        overall_sales = valid_paid_bills.aggregate(
             total=Sum("total")
         )["total"] or Decimal("0.00")
 
@@ -72,15 +78,15 @@ class SalesReportView(APIView):
     permission_classes = [IsAuthenticated, IsAdmin]
 
     def get(self, request):
-        from datetime import timedelta
-
         end_date = timezone.localdate()
         start_date = end_date - timedelta(days=29)
 
         bills = Bill.objects.filter(
-            payment_status="PAID",
+            payment_status=Bill.PaymentStatus.PAID,
             paid_at__date__gte=start_date,
             paid_at__date__lte=end_date,
+        ).exclude(
+            order__status=Order.OrderStatus.CANCELLED
         )
 
         report = (

@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 
@@ -7,41 +8,69 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdminOrStaff
+from apps.orders.models import Order
+
 from .models import Bill
 from .serializers import BillSerializer
+
 
 class BillListView(generics.ListAPIView):
     serializer_class = BillSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Bill.objects.select_related("order", "order__customer")
+        queryset = Bill.objects.select_related(
+            "order",
+            "order__customer",
+        )
 
         if self.request.user.role in ["ADMIN", "STAFF"]:
             return queryset
 
-        return queryset.filter(order__customer=self.request.user)
+        return queryset.filter(
+            order__customer=self.request.user
+        )
+
 
 class BillDetailView(generics.RetrieveAPIView):
     serializer_class = BillSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Bill.objects.select_related("order", "order__customer")
+        queryset = Bill.objects.select_related(
+            "order",
+            "order__customer",
+        )
 
         if self.request.user.role in ["ADMIN", "STAFF"]:
             return queryset
 
-        return queryset.filter(order__customer=self.request.user)
+        return queryset.filter(
+            order__customer=self.request.user
+        )
+
 
 class RecordPaymentView(APIView):
     permission_classes = [IsAuthenticated, IsAdminOrStaff]
 
+    @transaction.atomic
     def post(self, request, pk):
         bill = get_object_or_404(
-            Bill.objects.select_related("order"),
+            Bill.objects.select_for_update().select_related("order"),
             pk=pk,
         )
+
+        # Cancelled orders must never become paid sales.
+        if bill.order.status == Order.OrderStatus.CANCELLED:
+            return Response(
+                {
+                    "detail": (
+                        "Payment cannot be recorded "
+                        "for a cancelled order."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         if bill.payment_status == Bill.PaymentStatus.PAID:
             return Response(
