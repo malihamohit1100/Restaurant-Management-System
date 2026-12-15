@@ -2,7 +2,7 @@
 
 A full-stack web-based Restaurant Management System developed as part of the Full Stack Web Development course.
 
-The application helps restaurant administrators and staff manage food categories, menu items, restaurant tables, customer orders, billing, payments, and restaurant operations. Customers can browse available food items, manage their shopping cart, place orders, and track their order status.
+The application helps restaurant administrators and staff manage food categories, menu items, restaurant tables, customer orders, billing, payments, and restaurant operations. Customers can browse available food items, manage their shopping cart, place orders, and track their order status. 
 
 ## Project Overview
 
@@ -199,7 +199,9 @@ Cancelled orders are excluded from sales calculations.
 - Update order statuses.
 - Manage billing and payments.
 - View dashboard statistics and sales reports.
-- Manage customer information through Django Administration.
+- View and search customer accounts.
+- Update customer contact information.
+- Deactivate and reactivate customer accounts.
 
 ### Staff
 
@@ -294,13 +296,13 @@ cd backend
 Create a Python virtual environment:
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
 Activate the virtual environment using Git Bash:
 
 ```bash
-source venv/Scripts/activate
+source .venv/Scripts/activate
 ```
 
 Install the dependencies:
@@ -557,12 +559,23 @@ The following screenshots demonstrate the main customer and administrator interf
 
 ![Paid Bill](docs/screenshots/08-billing-paid.png)
 
+**Sales Report**
+
+![Sales Report](docs/screenshots/09-sales-report.png)
+
+**Customer Management**
+
+![Admin Customer Management](docs/screenshots/10-admin-customers.png)
+
+**Food Details**
+
+![Customer Food Details](docs/screenshots/11-food-details.png)
 
 ## Project Demonstration
 
 A short demonstration video of the Restaurant Management System is available below.
 
-**Demonstration video:** [Watch the project demonstration](ADD_YOUR_VIDEO_LINK_HERE)
+**Demonstration video:** [Watch the project demonstration](https://drive.google.com/file/d/11BZXRjdM0HiSxS20vHDmdWxmsCDV27SX/view?usp=sharing)
 
 The demonstration covers:
 
@@ -582,5 +595,4 @@ GitHub:
 https://github.com/malihamohit1100/Restaurant-Management-System
 
 ## License
-
 This project was developed for educational purposes.
