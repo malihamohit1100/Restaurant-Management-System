@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-
+import FoodDetailsPage from './pages/customer/FoodDetailsPage';
+import CustomersPage from './pages/admin/CustomersPage';
 import CustomerLayout from './components/layout/CustomerLayout';
 import AdminLayout from './components/layout/AdminLayout';
 
@@ -50,6 +51,7 @@ function App() {
       <Route element={<CustomerLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/menu" element={<MenuPage />} />
+        <Route path="/menu/:id" element={<FoodDetailsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
@@ -72,6 +74,7 @@ function App() {
             <Route path="menu" element={<MenuManagementPage />} />
             <Route path="categories" element={<CategoriesPage />} />
             <Route path="reports" element={<SalesReportPage />} />
+            <Route path="customers" element={<CustomersPage />} />
           </Route>
 
           {/* Admin and Staff pages */}

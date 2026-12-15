@@ -65,3 +65,25 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         token["role"] = user.role
         token["first_name"] = user.first_name
         return token
+
+class AdminCustomerSerializer(serializers.ModelSerializer):
+    """Limited customer fields exposed to administrators."""
+
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "email",
+            "first_name",
+            "last_name",
+            "phone_number",
+            "address",
+            "is_active",
+            "date_joined",
+        )
+        read_only_fields = (
+            "id",
+            "email",
+            "is_active",
+            "date_joined",
+        )

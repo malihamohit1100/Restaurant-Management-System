@@ -88,6 +88,7 @@ export const baseApi = createApi({
     'Table',
     'Bill',
     'Dashboard',
+    'Customer',
   ],
 
   endpoints: (builder) => ({
@@ -121,6 +122,44 @@ export const baseApi = createApi({
     me: builder.query({
       query: () => 'auth/me/',
       providesTags: ['Auth'],
+    }),
+
+    // Admin customer management
+
+    getCustomers: builder.query({
+      query: ({ search = '', page = 1 } = {}) => ({
+        url: 'auth/customers/',
+        params: {
+          search,
+          page,
+        },
+      }),
+      providesTags: ['Customer'],
+    }),
+
+    updateCustomer: builder.mutation({
+      query: ({ id, ...body }) => ({
+        url: `auth/customers/${id}/`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Customer'],
+    }),
+
+    deactivateCustomer: builder.mutation({
+      query: (id) => ({
+        url: `auth/customers/${id}/deactivate/`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Customer'],
+    }),
+
+    activateCustomer: builder.mutation({
+      query: (id) => ({
+        url: `auth/customers/${id}/activate/`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Customer'],
     }),
 
     // Categories
@@ -167,6 +206,12 @@ export const baseApi = createApi({
       }),
       transformResponse: (response) =>
         response.results || response,
+      providesTags: ['Menu'],
+    }),
+
+
+    getFoodItem: builder.query({
+      query: (id) => `menu/${id}/`,
       providesTags: ['Menu'],
     }),
 
@@ -346,6 +391,10 @@ export const {
   useLoginMutation,
   useLogoutMutation,
   useMeQuery,
+  useGetCustomersQuery,
+  useUpdateCustomerMutation,
+  useDeactivateCustomerMutation,
+  useActivateCustomerMutation,
 
   useGetCategoriesQuery,
   useCreateCategoryMutation,
@@ -353,6 +402,7 @@ export const {
   useDeleteCategoryMutation,
 
   useGetMenuQuery,
+  useGetFoodItemQuery,
   useCreateFoodMutation,
   useUpdateFoodMutation,
   useDeleteFoodMutation,

@@ -10,6 +10,8 @@ import {
   LogOut,
   Store,
   Menu,
+  Users,
+  BarChart3,
 } from 'lucide-react';
 
 import { clearCredentials } from '../../features/auth/authSlice';
@@ -19,9 +21,11 @@ const links = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/menu', label: 'Menu items', icon: Utensils },
   { to: '/admin/categories', label: 'Categories', icon: Tags },
+  { to: '/admin/customers', label: 'Customers', icon: Users },
   { to: '/admin/tables', label: 'Restaurant tables', icon: Table2 },
   { to: '/admin/orders', label: 'Orders', icon: ClipboardList },
   { to: '/admin/billing', label: 'Billing', icon: Receipt },
+  { to: '/admin/reports', label: 'Sales report', icon: BarChart3 },
 ];
 
 export default function AdminLayout() {
@@ -60,6 +64,8 @@ export default function AdminLayout() {
               '/admin',
               '/admin/menu',
               '/admin/categories',
+              '/admin/customers',
+              '/admin/reports',
             ].includes(to)
           )
           .map(({ to, label, icon: Icon, end }) => (

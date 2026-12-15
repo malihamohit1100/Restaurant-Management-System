@@ -111,7 +111,14 @@ export default function MenuPage() {
                       {food.category_name}
                     </p>
                     <h2 className="mt-2 text-xl font-bold text-forest">
-                      {food.name}
+
+                      <Link
+                        to={`/menu/${food.id}`}
+                        className="hover:text-terracotta"
+                      >
+                        {food.name}
+                      </Link>
+
                     </h2>
                   </div>
                   <p className="whitespace-nowrap font-black text-terracotta">
@@ -123,10 +130,18 @@ export default function MenuPage() {
                   {food.description}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between">
+                <div className="mt-5 flex items-center justify-between gap-3">
                   <span className="text-xs text-charcoal/50">
                     {food.preparation_time} min
                   </span>
+
+                  <Link
+                    to={`/menu/${food.id}`}
+                    className="text-sm font-semibold text-terracotta"
+                  >
+                    Details
+                  </Link>
+                  
                   <Button
                     onClick={() => addToCart(food.id)}
                     disabled={addState.isLoading}
